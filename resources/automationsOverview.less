@@ -1,3 +1,5 @@
+@import 'mediawiki.skin.variables.less';
+
 .oojsplus-data-gridWidget-cell[ data-column='status' ] {
 	> label {
 		width: 100%;
@@ -11,11 +13,11 @@
 	border-radius: 50%;
 	margin: auto;
 	color: transparent;
-	background-color: #747474;
+	background-color: @color-icon-notice;
 }
 
 .wiki-automations-status-enabled {
-	background-color: #47a65d;
+	background-color: @color-option-lime;
 }
 
 .wiki-automations-delete-confirm-label {

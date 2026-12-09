@@ -15,12 +15,13 @@ ext.wikiAutomations.ui.AutomationOverviewPanel = function ( cfg ) {
 			sortable: true,
 			width: 90,
 			valueParser: ( value ) => {
-				const label = mw.msg( value === 'enabled' ? 'wiki-automations-ui-active' : 'wiki-automations-ui-inactive' );
-				return new OO.ui.LabelWidget( { // eslint-disable-line mediawiki/class-doc
-					label: label,
-					title: label,
-					classes: [ 'wiki-automations-status', 'wiki-automations-status-' + value ]
-				} ).$element;
+				const stateLabel = mw.msg( value === 'enabled' ? 'wiki-automations-ui-active' : 'wiki-automations-ui-inactive' );
+				const classes = 'wiki-automations-status wiki-automations-status-' + value;
+				const visualSnippet = mw.html.element( 'span',
+					{ class: classes, title: stateLabel, 'aria-hidden': 'true' }, '' );
+				const accessibleSnippet =mw.html.element( 'span',
+					{ class: 'visually-hidden' }, stateLabel );
+				return new OO.ui.HtmlSnippet( visualSnippet + accessibleSnippet );
 			}
 		},
 		name: {
